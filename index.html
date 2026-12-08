@@ -1,0 +1,671 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spotted — AI pest detection for vineyards</title>
+<meta name="claude:search" content="Marketing website for Spotted, a vehicle-mounted AI camera that finds spotted lanternflies and egg masses in vineyards and maps them. Visitors watch real field demo videos, read about the pest and its spread, explore the machine, roadmap and founding team, and can request a pilot. Dark, structured startup landing page in Helvetica Neue with restrained yellow accents.">
+<meta name="description" content="Spotted is a vehicle-mounted AI camera that finds spotted lanternflies and their egg masses while you drive your rows, and maps every one.">
+<link rel="icon" href="assets/img/logo.svg">
+<style>
+/* VOICE: confident, plain-spoken farm tech; facts first, one joke allowed
+   IDEA: a serious fleet-tech product page (structured bands, tabbed demos) for a bug-hunting machine
+   PICTURE: real field footage of the machine on an ATV in the rows, full-bleed in the first fold
+   COLOUR and TYPE: near-black neutrals, white type, Spotted yellow only for actions and markers, red only for detections; Helvetica Neue
+   LAYOUT: Motive-style sections: label, headline, intro, then a grid or tabbed player; hairline dividers, 8px corners */
+:root{color-scheme:dark;--bg:#09090a;--bg2:#101012;--card:#151517;--line:#232326;--line2:#2e2e32;--ink:#f5f5f4;--mute:#9a9a9f;--dim:#6b6b70;--y:#F2BE28;--r:#ED3940;--font:"Helvetica Neue",Helvetica,Arial,sans-serif;--rad:8px}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:68px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--font);overflow-x:clip;-webkit-font-smoothing:antialiased}
+img,video{display:block;max-width:100%}
+a{color:inherit}
+h1,h2,h3{font-weight:500;letter-spacing:-.03em;line-height:1.04;margin:0;text-wrap:balance}
+h2{font-size:clamp(34px,4.4vw,56px)}
+h3{font-size:clamp(20px,1.7vw,24px);letter-spacing:-.015em;line-height:1.2}
+p{margin:0 0 1em;max-width:62ch}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(5vw,20px)}
+section{border-top:1px solid var(--line)}
+.band{padding:clamp(72px,9vw,128px) 0}
+.alt{background:var(--bg2)}
+.label{font-size:14px;color:var(--mute);margin-bottom:16px;display:flex;align-items:center;gap:8px}
+.label::before{content:"";width:6px;height:6px;background:var(--y);border-radius:1px}
+.lede{font-size:clamp(17px,1.35vw,19px);color:var(--mute)}
+.shead{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:24px 64px;align-items:end;margin-bottom:clamp(40px,5vw,64px)}
+.shead .lede{margin:0}
+@media(max-width:860px){.shead{grid-template-columns:1fr}}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 20px;border-radius:6px;font:500 15px var(--font);text-decoration:none;border:1px solid transparent;cursor:pointer;transition:background .2s,border-color .2s,color .2s}
+.btn.p{background:var(--y);color:#111}.btn.p:hover{background:#ffd040}
+.btn.o{border-color:var(--line2);color:var(--ink);background:transparent}.btn.o:hover{border-color:var(--ink)}
+:focus-visible{outline:2px solid var(--y);outline-offset:3px}
+.media{position:relative;border-radius:var(--rad);overflow:hidden;background:#000;border:1px solid var(--line)}
+.media video,.media img{width:100%;height:100%;object-fit:cover}
+.chip{position:absolute;left:14px;bottom:14px;font-size:13px;background:rgba(9,9,10,.82);color:var(--ink);padding:6px 10px;border-radius:4px;display:flex;align-items:center;gap:7px}
+.chip::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--r);animation:blink 1.6s infinite}
+@keyframes blink{50%{opacity:.25}}
+
+/* nav: solid, no glass */
+.nav{position:fixed;top:0;left:0;right:0;z-index:50;background:transparent;border-bottom:1px solid transparent;transition:background .3s,border-color .3s,backdrop-filter .3s}
+.nav.solid{background:rgba(9,9,10,.92);border-bottom-color:var(--line);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.nav:not(.solid) ul a{color:rgba(255,255,255,.78)}
+.nav:not(.solid) ul a:hover,.nav:not(.solid) ul a.on{color:#fff}
+.nav .wrap{display:flex;align-items:center;gap:24px;height:68px}
+.nav .logo img{height:34px;width:auto}
+.nav ul{display:flex;gap:2px;list-style:none;margin:0 auto;padding:0}
+.nav ul a{display:block;padding:10px 12px;font-size:14px;color:var(--mute);text-decoration:none;border-radius:4px}
+.nav ul a:hover,.nav ul a.on{color:var(--ink)}
+.nav .btn{min-height:40px;padding:0 16px;font-size:14px}
+.burger{display:none;margin-left:auto;width:44px;height:44px;border-radius:6px;border:1px solid var(--line2);background:none;color:var(--ink);cursor:pointer}
+.burger span{display:block;width:18px;height:2px;background:currentColor;margin:4px auto}
+@media(max-width:980px){.nav ul{display:none;position:absolute;top:68px;left:0;right:0;flex-direction:column;background:var(--bg);padding:8px max(5vw,20px) 20px;border-bottom:1px solid var(--line)}.nav.open ul{display:flex}.nav ul a{font-size:18px;padding:12px 0;border-bottom:1px solid var(--line)}.burger{display:block}.nav .btn{display:none}}
+
+/* hero */
+.hero{position:relative;min-height:100svh;display:flex;align-items:flex-end;overflow:hidden;border:0}
+.hero>video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(9,9,10,.6) 0,rgba(9,9,10,0) 160px),linear-gradient(90deg,rgba(9,9,10,.92) 0%,rgba(9,9,10,.7) 40%,rgba(9,9,10,.15) 75%),linear-gradient(0deg,rgba(9,9,10,.9),transparent 45%)}
+.hero .wrap{position:relative;z-index:2;width:100%;padding-bottom:clamp(48px,7vw,96px);padding-top:120px}
+.hero .intro{font-size:15px;color:var(--mute);margin-bottom:6px}
+.hero h1{font-size:clamp(38px,5.2vw,80px);letter-spacing:-.04em;line-height:1;max-width:16ch;margin:0 0 26px;font-weight:500}
+.hero .sub{font-size:clamp(22px,2.3vw,32px);letter-spacing:-.02em;line-height:1.2;max-width:22ch;margin-bottom:18px}
+.hero .lede{max-width:46ch;margin-bottom:30px;color:#c4c4c8}
+.cta{display:flex;gap:10px;flex-wrap:wrap}
+.metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--line);background:var(--bg)}
+.metrics div{padding:28px max(2.4vw,20px);border-left:1px solid var(--line)}
+.metrics div:first-child{border-left:0}
+.metrics b{display:block;font-size:clamp(30px,3.2vw,44px);font-weight:500;letter-spacing:-.03em;white-space:nowrap}
+.metrics div>span{font-size:14px;color:var(--mute)}
+@media(max-width:760px){.metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.metrics div:nth-child(3){border-left:0}.metrics div:nth-child(n+3){border-top:1px solid var(--line)}}
+
+/* reveal: fade only */
+.rv{opacity:0;transition:opacity .6s ease}
+.rv.in{opacity:1}
+
+/* demo player */
+.player{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.6fr);gap:clamp(20px,3vw,40px);align-items:stretch}
+.steps{display:flex;flex-direction:column;border-top:1px solid var(--line)}
+.steps button{all:unset;cursor:pointer;display:block;padding:20px 0 20px;border-bottom:1px solid var(--line);position:relative}
+.steps button:focus-visible{outline:2px solid var(--y);outline-offset:-2px}
+.steps h3{color:var(--dim);transition:color .3s}
+.steps p{margin:8px 0 0;color:var(--mute);font-size:15px;display:none}
+.steps button[aria-selected=true] h3{color:var(--ink)}
+.steps button[aria-selected=true] p{display:block}
+.steps .bar{position:absolute;left:0;bottom:-1px;height:2px;width:0;background:var(--y)}
+.stage{aspect-ratio:16/10}
+.stage video{position:absolute;inset:0;opacity:0;transition:opacity .5s}
+.stage video.on{opacity:1}
+@media(max-width:860px){.player{grid-template-columns:1fr}.stage{order:-1}}
+
+/* pest */
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:center}
+.fly img{width:100%}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:clamp(40px,5vw,64px)}
+.card{border:1px solid var(--line);border-radius:var(--rad);background:var(--card);overflow:hidden;display:flex;flex-direction:column}
+.card .im{aspect-ratio:16/10;overflow:hidden;background:#000}
+.card .im img,.card .im video{width:100%;height:100%;object-fit:cover}
+.card .tx{padding:22px 22px 26px}
+.card h3{margin-bottom:8px}
+.card p{color:var(--mute);font-size:15px;margin:0}
+@media(max-width:860px){.split,.cards{grid-template-columns:1fr}}
+
+/* stats */
+.grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border:1px solid var(--line);border-radius:var(--rad);overflow:hidden}
+.grid4>div{padding:28px 26px;border-left:1px solid var(--line);background:var(--bg2)}
+.grid4>div:first-child{border-left:0}
+.grid4 b{display:block;font-size:clamp(36px,3.8vw,54px);font-weight:500;letter-spacing:-.035em;line-height:1;margin-bottom:12px;white-space:nowrap}
+.grid4>div>span{font-size:14px;color:var(--mute)}
+@media(max-width:860px){.grid4{grid-template-columns:repeat(2,minmax(0,1fr))}.grid4>div:nth-child(3){border-left:0}.grid4>div:nth-child(n+3){border-top:1px solid var(--line)}}
+.quotes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:16px}
+.q{margin:0;padding:28px;border:1px solid var(--line);border-radius:var(--rad);background:var(--card);display:flex;flex-direction:column;justify-content:space-between;gap:24px}
+.q blockquote{margin:0;font-size:clamp(20px,1.9vw,26px);letter-spacing:-.02em;line-height:1.3}
+.q figcaption{display:flex;align-items:center;gap:12px;font-size:14px;color:var(--mute)}
+.q img{width:44px;height:44px;border-radius:50%;object-fit:cover;object-position:50% 20%}
+.q figcaption b{display:block;color:var(--ink);font-weight:500}
+.loss{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:16px}
+.yr{padding:26px;border:1px solid var(--line);border-radius:var(--rad);background:var(--card)}
+.yr .lbl{font-size:13px;color:var(--mute)}
+.yr b{display:block;font-size:clamp(36px,3.6vw,50px);font-weight:500;letter-spacing:-.035em;margin:6px 0 16px}
+.yr .bar{height:4px;background:var(--line2);border-radius:2px;overflow:hidden;margin-bottom:12px}
+.yr .bar i{display:block;height:100%;width:0;background:var(--ink);transition:width 1.4s ease}
+.yr.in .bar i{width:var(--w)}
+.yr:last-child .bar i{background:var(--r)}
+.yr small{color:var(--mute);font-size:14px}
+.src{font-size:13px;color:var(--dim);margin-top:24px;max-width:90ch}
+@media(max-width:860px){.quotes,.loss{grid-template-columns:1fr}}
+
+/* tabs */
+.tabs{display:flex;gap:28px;border-bottom:1px solid var(--line);margin-bottom:24px;overflow-x:auto}
+.tabs button{all:unset;cursor:pointer;padding:12px 0;font-size:15px;color:var(--mute);border-bottom:2px solid transparent;margin-bottom:-1px;white-space:nowrap}
+.tabs button[aria-selected=true]{color:var(--ink);border-color:var(--y)}
+.tabs button:focus-visible{outline:2px solid var(--y)}
+.screen{aspect-ratio:16/9}
+.screen video{position:absolute;inset:0;opacity:0;transition:opacity .5s}
+.screen video.on{opacity:1}
+
+/* introducing slides: two white slides crossfading */
+.islide{background:#ece4dc;border-top:1px solid var(--line);overflow:hidden}
+.islide .stage{position:relative;max-width:1920px;margin:0 auto;aspect-ratio:16/9;overflow:hidden}
+.islide .stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.islide .stage img.b{animation:iCut 3.6s step-end infinite}
+@keyframes iCut{0%{opacity:0}50%{opacity:1}100%{opacity:0}}
+@media(max-width:700px){.islide .stage{aspect-ratio:4/3}}
+@media(prefers-reduced-motion:reduce){.islide .stage img{animation:none!important}}
+/* machine: full-width CAD video, specs underneath */
+.mach{display:grid;grid-template-columns:1fr;gap:16px}
+.mach .media{aspect-ratio:16/9;background:#f1c22e}
+.mtx{border:1px solid var(--line);border-radius:var(--rad);background:var(--card);padding:clamp(24px,3vw,40px);display:flex;flex-direction:column}
+.mtx h3{font-size:clamp(22px,2vw,28px);letter-spacing:-.02em;line-height:1.15;margin:0 0 14px;font-weight:500}
+.mtx p,.mtx .specs span,.mtx .specs b{font-size:16px;line-height:1.55}
+.mtx p{color:var(--mute);margin:0}
+.specs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:14px}
+.specs div{padding:4px 24px 0;border-left:1px solid var(--line);display:flex;flex-direction:column;gap:4px}
+.specs div:first-child{border-left:0;padding-left:0}
+.specs i{font-style:normal;font-size:13px;color:var(--dim);font-variant-numeric:tabular-nums;margin-bottom:10px;transition:color .3s}
+.specs div:hover i{color:var(--y)}
+.specs b{font-weight:500;color:var(--ink)}
+.specs span{color:var(--mute)}
+.mach2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:16px;margin-top:16px;align-items:stretch}
+@media(max-width:960px){.specs{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 0}.specs div:nth-child(3){border-left:0;padding-left:0}}
+@media(max-width:860px){.mach2{grid-template-columns:1fr}}
+@media(max-width:520px){.specs{grid-template-columns:1fr;gap:0}.specs div{border-left:0;padding:16px 0;border-top:1px solid var(--line)}.specs div:first-child{border-top:0;padding-top:0}}
+
+/* proto */
+.box{position:absolute;border:2px solid var(--r)}
+.box::before{content:"SLF adult 0.61";position:absolute;top:-24px;left:-2px;background:var(--r);color:#fff;font-size:12px;padding:3px 7px;border-radius:2px;white-space:nowrap}
+
+/* roadmap */
+.road .card .im{aspect-ratio:16/9;background:#0d0d0f;overflow:hidden}
+.road .card .im img{object-fit:cover;width:100%;height:100%;transition:transform .6s ease}
+.road .card:hover .im img{transform:scale(1.03)}
+.road .num{font-size:13px;color:var(--mute);margin-bottom:10px;display:block}
+.inv{filter:invert(1) hue-rotate(180deg) brightness(.92)}
+
+/* squish */
+.squish{position:relative;overflow:hidden;height:clamp(460px,72vh,720px);background:#0b0b0c}
+.squish .words{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;padding:0 max(5vw,20px);font-size:clamp(64px,12vw,190px);font-weight:500;line-height:.88;letter-spacing:-.05em;color:#26262a}
+.squish .words span:last-child{align-self:flex-end;text-align:right;color:var(--ink)}
+.squish .bug{position:absolute;bottom:4%;left:50%;width:min(52vw,600px);translate:-50% 0;transition:transform .15s;transform-origin:bottom}
+.squish .shoe{position:absolute;left:50%;width:min(58vw,680px);translate:-40% 0;top:0;transform:translateY(var(--sy,-110%));filter:drop-shadow(0 20px 30px rgba(0,0,0,.6))}
+.squish.hit .bug{transform:scaleY(.25) scaleX(1.12)}
+
+/* mission */
+.say{font-size:clamp(28px,3.6vw,48px);letter-spacing:-.03em;line-height:1.15;max-width:26ch;margin:0 0 clamp(40px,5vw,64px)}
+.say .w{color:#3a3a3f;transition:color .3s}
+.say .w.on{color:var(--ink)}
+.vals{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--line)}
+.vals div{padding:28px 28px 0 0}
+.vals div+div{padding-left:28px;border-left:1px solid var(--line)}
+.vals p{color:var(--mute);font-size:15px;margin:8px 0 0}
+@media(max-width:860px){.vals{grid-template-columns:1fr}.vals div+div{padding-left:0;border-left:0;border-top:1px solid var(--line)}.vals div{padding-bottom:24px}}
+
+/* team */
+.team-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.mem{margin:0}
+.mem .im{aspect-ratio:4/5;border-radius:var(--rad);overflow:hidden;background:#111;border:1px solid var(--line)}
+.mem img{width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.05);transition:filter .5s}
+.mem:hover img{filter:none}
+.mem figcaption{padding-top:14px}
+.mem b{display:block;font-weight:500;font-size:18px}
+.mem span{font-size:14px;color:var(--mute)}
+.hmde{display:grid;grid-template-columns:1fr;margin-top:clamp(40px,5vw,72px)}
+.hmde .tx{border:1px solid var(--line);border-radius:var(--rad);background:var(--card);padding:clamp(24px,3vw,40px);display:flex;flex-direction:column;justify-content:space-between;gap:24px}
+.hmde .media{aspect-ratio:16/10}
+.hmde .media video{object-position:50% 40%}
+.badge{display:inline-flex;align-items:center;gap:10px;font-size:14px;color:var(--ink);border:1px solid var(--line2);border-radius:4px;padding:8px 12px;align-self:flex-start}
+.badge i{width:8px;height:8px;background:#a51c30;border-radius:1px}
+@media(max-width:960px){.team-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.hmde{grid-template-columns:1fr}}
+
+/* join */
+.join{position:relative;overflow:hidden}
+.join>video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.22}
+.join::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,var(--bg) 0%,rgba(9,9,10,.6) 50%,var(--bg) 100%)}
+.join .wrap{position:relative;z-index:2;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:end}
+form{display:flex;flex-direction:column;gap:12px}
+.roles{display:flex;gap:8px;flex-wrap:wrap;border:0;margin:0;padding:0}
+.roles label{cursor:pointer}
+.roles input{position:absolute;opacity:0}
+.roles span{display:inline-block;padding:9px 14px;border-radius:4px;border:1px solid var(--line2);font-size:14px;color:var(--mute)}
+.roles input:checked+span{background:var(--ink);color:#000;border-color:var(--ink)}
+.roles input:focus-visible+span{outline:2px solid var(--y);outline-offset:2px}
+.field{display:flex;gap:8px}
+.field input{flex:1;min-height:48px;border:1px solid var(--line2);border-radius:6px;background:var(--bg);color:var(--ink);font:16px var(--font);padding:0 14px}
+.field input:focus{outline:none;border-color:var(--ink)}
+.ok{min-height:22px;font-size:15px;color:var(--ink)}
+@media(max-width:860px){.join .wrap{grid-template-columns:1fr}}
+@media(max-width:480px){.field{flex-direction:column}}
+
+footer{border-top:1px solid var(--line);padding:56px 0 36px}
+footer .wrap{display:grid;grid-template-columns:1.6fr repeat(2,minmax(0,1fr));gap:30px}
+footer img{height:44px;width:auto;margin-bottom:14px}
+footer h4{margin:0 0 10px;font-size:14px;font-weight:500}
+footer ul{list-style:none;margin:0;padding:0}
+footer li a{display:inline-block;padding:5px 0;color:var(--mute);text-decoration:none;font-size:15px}
+footer li a:hover{color:var(--ink)}
+footer .fine{grid-column:1/-1;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;padding-top:24px;margin-top:16px;border-top:1px solid var(--line);font-size:13px;color:var(--dim)}
+@media(max-width:700px){footer .wrap{grid-template-columns:1fr 1fr}footer .wrap>div:first-child{grid-column:1/-1}}
+
+/* ===== polish: motion and interaction ===== */
+:root{--ease:cubic-bezier(.2,.7,.1,1)}
+::selection{background:var(--y);color:#111}
+#prog{position:fixed;top:0;left:0;right:0;height:2px;background:var(--y);transform-origin:0 50%;transform:scaleX(0);z-index:60;pointer-events:none}
+
+/* reveals: rise + fade, staggered within a group */
+.rv{opacity:0;transform:translateY(28px);transition:opacity .9s var(--ease) var(--d,0ms),transform 1.1s var(--ease) var(--d,0ms)}
+.rv.in{opacity:1;transform:none}
+/* headings: words slide up out of a mask */
+h2.rv{opacity:1;transform:none}
+.wm{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.1em;margin-bottom:-.1em}
+.wm>span{display:inline-block;transform:translateY(110%);transition:transform 1s var(--ease) calc(var(--i,0)*45ms)}
+.in .wm>span,.hero.go .wm>span{transform:none}
+/* media: unmask and settle */
+.media.rv{opacity:1;transform:none;clip-path:inset(7% 5% round var(--rad));transition:clip-path 1.3s var(--ease) var(--d,0ms)}
+.media.rv.in{clip-path:inset(0 round var(--rad))}
+.media.rv>video,.media.rv>img{transform:scale(1.14);transition:transform 1.8s var(--ease) var(--d,0ms)}
+.media.rv.in>video,.media.rv.in>img{transform:none}
+
+/* hero entrance + scroll parallax */
+.hero>video{transform:scale(1.08);transition:transform 2.4s var(--ease);will-change:transform}
+.hero.go>video{transform:scale(1)}
+.hero .lede,.hero .cta{opacity:0;transform:translateY(18px);transition:opacity 1s var(--ease),transform 1s var(--ease)}
+.hero .lede{transition-delay:.55s}.hero .cta{transition-delay:.7s}
+.hero.go .lede,.hero.go .cta{opacity:1;transform:none}
+.hero .wrap{will-change:transform,opacity}
+.cue{position:absolute;right:max(5vw,20px);bottom:clamp(48px,7vw,96px);z-index:2;display:flex;align-items:center;gap:12px;font-size:13px;color:rgba(255,255,255,.7);text-decoration:none;opacity:0;transition:opacity 1s 1.2s}
+.hero.go .cue{opacity:1}
+.cue i{position:relative;width:1px;height:44px;background:rgba(255,255,255,.25);overflow:hidden}
+.cue i::after{content:"";position:absolute;left:0;top:-40%;width:1px;height:40%;background:#fff;animation:cue 1.8s var(--ease) infinite}
+@keyframes cue{to{top:100%}}
+@media(max-width:700px){.cue{display:none}}
+
+/* buttons: arrow nudge, sheen, magnetic pull */
+.btn{position:relative;overflow:hidden;transition:background .25s,border-color .25s,color .25s,transform .35s var(--ease)}
+.btn.p::before{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.55) 50%,transparent 70%);transform:translateX(-120%);transition:transform .8s var(--ease)}
+.btn.p:hover::before{transform:translateX(120%)}
+.btn .ar{display:inline-block;transition:transform .35s var(--ease)}
+.btn:hover .ar{transform:translateX(4px)}
+
+/* nav: sliding underline */
+.nav ul a{position:relative}
+.nav ul a::after{content:"";position:absolute;left:12px;right:12px;bottom:4px;height:1px;background:currentColor;transform:scaleX(0);transform-origin:0 50%;transition:transform .4s var(--ease)}
+.nav ul a:hover::after,.nav ul a.on::after{transform:scaleX(1)}
+@media(max-width:980px){.nav ul a::after{display:none}}
+
+/* surfaces: lift + cursor spotlight */
+.card,.mtx,.q,.yr,.grid4>div{position:relative;transition:transform .5s var(--ease),border-color .3s,background .3s,opacity .9s var(--ease) var(--d,0ms)}
+.card.rv,.mtx.rv,.q.rv,.yr.rv{transition:transform 1.1s var(--ease) var(--d,0ms),opacity .9s var(--ease) var(--d,0ms),border-color .3s}
+.card.in:hover,.q.in:hover,.yr.in:hover,.mtx.in:hover{transform:translateY(-4px);border-color:var(--line2)}
+.spot::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:radial-gradient(420px circle at var(--mx,50%) var(--my,50%),rgba(255,255,255,.06),transparent 60%);opacity:0;transition:opacity .4s;z-index:1}
+.spot:hover::before{opacity:1}
+.card .im img,.card .im video{transition:transform 1s var(--ease)}
+.card:hover .im img,.card:hover .im video{transform:scale(1.05)}
+.grid4>div::after{content:"";position:absolute;left:0;top:0;height:2px;width:100%;background:var(--y);transform:scaleX(0);transform-origin:0 50%;transition:transform .6s var(--ease)}
+.grid4>div:hover{background:#141416}
+.grid4>div:hover::after{transform:scaleX(1)}
+
+/* demo steps: marker slides in */
+.steps h3{transition:color .3s,transform .5s var(--ease)}
+.steps button[aria-selected=true] h3{transform:translateX(14px)}
+.steps button::before{content:"";position:absolute;left:0;top:28px;width:6px;height:6px;border-radius:1px;background:var(--y);transform:scale(0);transition:transform .4s var(--ease)}
+.steps button[aria-selected=true]::before{transform:scale(1)}
+.steps button:hover h3{color:var(--ink)}
+
+/* ticker */
+.ticker{border-top:1px solid var(--line);overflow:hidden;background:var(--bg);padding:18px 0;-webkit-mask:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.ticker div{display:flex;width:max-content;animation:tick 38s linear infinite}
+.ticker:hover div{animation-play-state:paused}
+.ticker span{display:flex;align-items:center;gap:28px;padding-right:28px;font-size:clamp(18px,1.8vw,24px);letter-spacing:-.02em;color:var(--dim);white-space:nowrap}
+.ticker span b{font-weight:500;color:var(--ink)}
+.ticker span::after{content:"";width:6px;height:6px;border-radius:1px;background:var(--y)}
+@keyframes tick{to{transform:translateX(-50%)}}
+
+/* team: 3D tilt */
+.mem .im{transition:transform .6s var(--ease),border-color .3s;transform-style:preserve-3d;will-change:transform}
+.mem:hover .im{border-color:var(--line2)}
+.mem b{transition:color .3s}
+.mem:hover b{color:var(--y)}
+
+/* roles + inputs */
+.roles span{transition:background .25s,color .25s,border-color .25s,transform .25s var(--ease)}
+.roles label:hover span{border-color:var(--ink);color:var(--ink)}
+.roles input:checked+span{transform:translateY(-1px)}
+.field input{transition:border-color .25s,box-shadow .25s}
+.field input:focus{box-shadow:0 0 0 4px rgba(242,190,40,.14);border-color:var(--y)}
+
+/* footer wordmark */
+.bigword{grid-column:1/-1;font-size:min(19.5vw,262px);font-weight:500;letter-spacing:-.065em;line-height:.8;color:transparent;-webkit-text-stroke:1px var(--line2);margin:48px 0 -.06em;user-select:none;white-space:nowrap;overflow:hidden;transition:color .8s}
+.bigword:hover{color:#141416}
+footer li a{position:relative;transition:color .25s,transform .35s var(--ease)}
+footer li a:hover{transform:translateX(4px)}
+
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv,.hero .lede,.hero .cta,.cue{opacity:1!important;transform:none!important}.media.rv{clip-path:none!important}.media.rv>*,.wm>span,.hero>video{transform:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<div id="prog" aria-hidden="true"></div>
+<header class="nav" id="nav">
+  <div class="wrap">
+    <a class="logo" href="#top" aria-label="Spotted home"><img src="assets/img/logo.svg" alt="Spotted"></a>
+    <ul id="menu">
+      <li><a href="#demo">Product</a></li>
+      <li><a href="#pest">The pest</a></li>
+      <li><a href="#problem">Problem</a></li>
+      <li><a href="#machine">Machine</a></li>
+      <li><a href="#roadmap">Roadmap</a></li>
+      <li><a href="#mission">Mission</a></li>
+      <li><a href="#team">Team</a></li>
+    </ul>
+    <a class="btn p mag" href="#join">Request a pilot</a>
+    <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<main id="top">
+<section class="hero">
+  <video autoplay muted loop playsinline preload="auto" src="assets/video/demo-hero.mp4" aria-hidden="true"></video>
+  <div class="wrap">
+    <h1>The AI camera that detects invasive pests before they spread.</h1>
+    <p class="lede">Bolt it onto the ATV or tractor you already drive and survey your rows as usual. Spotted flags every lanternfly and egg mass it sees and pins it to the exact row and vine.</p>
+    <div class="cta"><a class="btn p mag" href="#join">Request a pilot <span class="ar" aria-hidden="true">→</span></a><a class="btn o mag" href="#demo">Watch it work</a></div>
+  </div>
+  <a class="cue" href="#demo" aria-label="Scroll to the demo">Scroll<i></i></a>
+</section>
+<div class="metrics">
+  <div><b><span class="count" data-to="354">0</span></b><span>U.S. counties with established lanternflies</span></div>
+  <div><b><span class="count" data-to="19">0</span> states</b><span>and still spreading</span></div>
+  <div><b>4.2 → <span class="count" data-to="14">0</span></b><span>Sprays per growing season</span></div>
+  <div><b>$55 → $<span class="count" data-to="148">0</span></b><span>Insecticide cost per acre</span></div>
+</div>
+<div class="ticker" aria-hidden="true"><div><span><b>Adults</b></span><span><b>Nymphs</b></span><span><b>Egg masses</b></span><span>Block</span><span>Row</span><span>Vine</span><span>On-device AI</span><span>Mapped in real time</span><span><b>Adults</b></span><span><b>Nymphs</b></span><span><b>Egg masses</b></span><span>Block</span><span>Row</span><span>Vine</span><span>On-device AI</span><span>Mapped in real time</span></div></div>
+
+<section class="band" id="demo">
+  <div class="wrap">
+    <div class="shead">
+      <div><h2 class="rv">See it working in a real vineyard</h2></div>
+      <p class="lede rv">Footage from our field tests, filmed as they happened. No staging and no renders, just the machine, the vehicle and the rows.</p>
+    </div>
+    <div class="player">
+      <div class="steps" role="tablist" aria-label="Demo steps" id="steps">
+        <button role="tab" aria-selected="true"><h3>Mount it on your vehicle</h3><p>Spotted clamps onto an ATV, tractor or UTV and runs off 12 V power.</p><span class="bar"></span></button>
+        <button role="tab" aria-selected="false"><h3>Drive your rows</h3><p>Survey at your normal pace. There's nothing new for the crew to learn.</p><span class="bar"></span></button>
+        <button role="tab" aria-selected="false"><h3>It scans every trunk</h3><p>The onboard model looks for adults, nymphs and egg masses on the vines as you pass.</p><span class="bar"></span></button>
+        <button role="tab" aria-selected="false"><h3>Dock and sync</h3><p>Back in the shed, dock it to charge and upload the day's findings.</p><span class="bar"></span></button>
+        <button role="tab" aria-selected="false"><h3>See the map</h3><p>Every find shows up on the farm map, down to block, row and vine, so the crew knows where to go.</p><span class="bar"></span></button>
+      </div>
+      <div class="media stage" id="stage">
+        <video class="on" data-src="assets/video/demo-pass.mp4" muted playsinline preload="none"></video>
+        <video data-src="assets/video/demo-mount.mp4" muted playsinline preload="none"></video>
+        <video data-src="assets/video/demo-scan.mp4" muted playsinline preload="none"></video>
+        <video data-src="assets/video/demo-dock.mp4" muted playsinline preload="none"></video>
+        <video data-src="assets/video/demo-map.mp4" muted playsinline preload="none"></video>
+        <span class="chip">Field footage</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band alt" id="pest">
+  <div class="wrap">
+    <div class="split">
+      <div>
+        
+        <h2 class="rv">What are spotted lanternflies?</h2>
+        <p class="lede rv" style="margin-top:22px"><i>Lycorma delicatula</i> is an invasive planthopper. It feeds on sap and leaves stressed, weakened plants behind. It hitches rides on trucks, pallets and firewood, and it has been spreading across the U.S. since 2014.</p>
+      </div>
+      <div class="fly rv"><img src="assets/img/lanternfly.webp" alt="A spotted lanternfly"></div>
+    </div>
+    <div class="cards">
+      <article class="card rv"><div class="im"><img src="assets/img/origin-map.jpg" alt="Old map of South Asia"></div><div class="tx"><h3>Originally from China, India and Vietnam</h3><p>An invasive species with no natural predators here to keep it in check.</p></div></article>
+      <article class="card rv"><div class="im"><img src="assets/img/tree-of-heaven.jpg" alt="Tree of heaven"></div><div class="tx"><h3>Favourite snack: tree of heaven</h3><p>It also feeds on grapevines, fruit trees and hardwoods, so vineyards get hit hard.</p></div></article>
+      <article class="card rv"><div class="im"><img src="assets/img/grapes.jpg" alt="Shrivelled grapes on a vine"></div><div class="tx"><h3>A serious plant stressor</h3><p>Heavy feeding drains vines, cuts yields and lowers the price the fruit sells for.</p></div></article>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="problem">
+  <div class="wrap">
+    <div class="shead">
+      <div><h2 class="rv">Growers are spraying blind, and paying for it</h2></div>
+      <p class="lede rv">Right now the only defence is to spray and hope. Growers spray more often, it costs more each time, and they still can't see where the bugs actually are.</p>
+    </div>
+    <div class="grid4">
+      <div><b><span class="count" data-to="38000">0</span></b><span>Egg masses scraped in Massachusetts, 2025–2026</span></div>
+      <div><b><span class="count" data-to="30000">0</span>+</b><span>Sighting reports in Massachusetts in 2026</span></div>
+      <div><b>3x</b><span>Rise in spray applications per season</span></div>
+      <div><b>$<span class="count" data-to="148">0</span></b><span>Insecticide cost per acre, up from $55</span></div>
+    </div>
+    <div class="quotes">
+      <figure class="q rv"><blockquote>“In our worst year, we were spraying every three days.”</blockquote><figcaption><img src="assets/img/quote-larry.jpg" alt=""><span><b>Larry Schrawder</b>Stony Run Winery</span></figcaption></figure>
+      <figure class="q rv"><blockquote>“They keep growing every year &amp; it costs us hundreds to thousands of dollars to get rid of them.”</blockquote><figcaption><img src="assets/img/quote-james.jpg" alt=""><span><b>James Gatcomb</b>Gouveiya Vineyards</span></figcaption></figure>
+    </div>
+    <div class="loss">
+      <div class="yr rv" style="--w:17%"><div class="lbl">Vineyard losses, year 1</div><b>$1.5M</b><div class="bar"><i></i></div><small>3% lower price</small></div>
+      <div class="yr rv" style="--w:45%"><div class="lbl">Year 2</div><b>$4.0M</b><div class="bar"><i></i></div><small>3% less yield, 5% lower price</small></div>
+      <div class="yr rv" style="--w:100%"><div class="lbl">Year 3 and beyond</div><b>$8.8M</b><div class="bar"><i></i></div><small>8% less yield, 10% lower price</small></div>
+    </div>
+    <p class="src">Sources: Massachusetts Department of Agricultural Resources; Northeastern IPM Center, “Reducing Spotted Lanternfly Damage to Specialty Crops”; vineyard spray records 2016–2018; Pinto et al. 2025, Journal of Integrated Pest Management.</p>
+  </div>
+</section>
+
+<section class="band alt" id="spread">
+  <div class="wrap">
+    <div class="shead">
+      <div><h2 class="rv">From one county in 2014 to nineteen states today</h2></div>
+      <p class="lede rv">Each year without detection adds new counties. Here is the spread so far, and where projections say it will reach by 2050.</p>
+    </div>
+    <div class="tabs" role="tablist" aria-label="Spread timeline" id="sTabs">
+      <button role="tab" aria-selected="true">2014 → 2026</button>
+      <button role="tab" aria-selected="false">2026 → 2050 projection</button>
+    </div>
+    <div class="media screen" id="screen">
+      <video class="on" data-src="assets/video/spread-2014-2026.mp4" muted loop playsinline preload="none"></video>
+      <video data-src="assets/video/spread-2026-2050.mp4" muted loop playsinline preload="none"></video>
+    </div>
+    <p class="src">Survey data: lydemapr (De Bona et al. 2023); 2026 count: Cornell IPM; projections: Jones et al. 2022, Commun. Biol.; Europe: Ruzzier et al. 2026, NeoBiota.</p>
+  </div>
+</section>
+
+<section class="islide" id="introducing" aria-label="Introducing Spotted"><div class="stage rv"><img class="a" src="assets/img/intro-white-1.jpg" alt="Introducing Spotted: the field unit seen from the side, under the Spotted wordmark"><img class="b" src="assets/img/intro-white-2.jpg" alt="Introducing Spotted: the field unit seen from the front, showing its camera and pest detection label" aria-hidden="true"></div></section>
+
+<section class="band" id="machine">
+  <div class="wrap">
+    <div class="shead">
+      <div><h2 class="rv">Built for the back of an ATV</h2></div>
+      <p class="lede rv">A steel-framed camera rig with everything it needs on board. Detection runs on the device itself, so it keeps working deep in a vineyard.</p>
+    </div>
+    <div class="mach">
+      <div class="media rv"><video class="lazy" data-src="assets/video/cad-exploded-labeled.mp4" muted loop playsinline preload="none" aria-label="Labeled exploded CAD view of the Spotted machine"></video></div>
+      <div class="mtx rv"><h3>What's inside</h3><div class="specs">
+        <div><i>01</i><b>Camera and on-device AI</b><span>A Raspberry Pi 5 runs our detection model in real time</span></div>
+        <div><i>02</i><b>GPS, rotary encoder, magnetic sensor</b><span>Pins each find to the block, row and vine</span></div>
+        <div><i>03</i><b>12 V vehicle power</b><span>With a backup battery for long runs</span></div>
+        <div><i>04</i><b>LED ring and display</b><span>Shows detections live, right on the machine</span></div>
+      </div></div>
+    </div>
+    <div class="mach2">
+      <div class="mtx rv"><h3>Machine anatomy</h3><p>Modelled part by part in CAD, then built and tested in real vineyards. The frame protects the electronics, and the camera and lighting sit up front where they can see the trunks.</p></div>
+      <div class="media rv" style="aspect-ratio:16/9;position:relative"><img src="assets/img/mounted.jpg" alt="Spotted mounted on the front rack of an ATV in a vineyard, its ring light on" style="object-position:50% 64%"><span class="chip">Mounted and running</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="band alt" id="brain">
+  <div class="wrap">
+    <div class="shead">
+      <div><h2 class="rv">From webcam prototype to a farm dashboard</h2></div>
+      <p class="lede rv">We started with a laptop webcam. Now a YOLO object-detection model, trained on our own labelled photos, runs on the device, and every find lands on a map growers can act on.</p>
+    </div>
+    <div class="cards" style="margin-top:0">
+      <article class="card rv"><div class="im" style="position:relative"><img src="assets/img/first-prototype.jpg" alt="First prototype detecting a lanternfly on a webcam"><span class="box" style="left:36%;top:22%;width:30%;height:50%"></span></div><div class="tx"><h3>Where we started</h3><p>Our first prototype ran on a laptop webcam and flagged its first lanternfly at 61% confidence.</p></div></article>
+      <article class="card rv"><div class="im"><video class="lazy" data-src="assets/video/yolo-training.mp4" muted loop playsinline preload="none"></video></div><div class="tx"><h3>Training the detector</h3><p>It starts out guessing, learns what to look for, proves itself on photos it has never seen, and is then ready for the field.</p></div></article>
+      <article class="card rv"><div class="im"><video class="lazy" data-src="assets/video/demo-app.mp4" muted loop playsinline preload="none"></video></div><div class="tx"><h3>The farm dashboard</h3><p>Set up your farm and blocks once. After that, every survey fills in the map of where the lanternflies are.</p></div></article>
+    </div>
+  </div>
+</section>
+
+<section class="band road" id="roadmap">
+  <div class="wrap">
+    <div class="shead">
+      <div><h2 class="rv">What we're also building</h2></div>
+      <p class="lede rv">The same detection engine, in more places and watching for more pests.</p>
+    </div>
+    <div class="cards" style="margin-top:0">
+      <article class="card rv"><div class="im"><img src="assets/img/road-app.jpg" alt="01 mobile app: a phone showing three egg masses found on a trunk, Block C, Row 14, Vine 8"></div><div class="tx"><span class="num">01</span><h3>Mobile app</h3><p>Point your phone at a trunk for an instant read, logged to the same map as the machine. Good for spot checks and for crews on foot.</p></div></article>
+      <article class="card rv"><div class="im"><img src="assets/img/road-drone.jpg" alt="02 on drones: a quadcopter carrying the Spotted camera"></div><div class="tx"><span class="num">02</span><h3>On drones</h3><p>The same detector, flown overhead, covering more acres and reaching the tree lines and hillsides an ATV can't.</p></div></article>
+      <article class="card rv"><div class="im"><img src="assets/img/road-pests.jpg" alt="03 other pests: a planthopper, an emerald ash borer and an aphid"></div><div class="tx"><span class="num">03</span><h3>Other pests</h3><p>Lanternflies are only the start. Swap the model and the same platform can watch for the next invasive species.</p></div></article>
+    </div>
+  </div>
+</section>
+
+<section class="squish" id="squish" aria-label="See it? Squish it.">
+  <div class="words"><span>See it?</span><span>Squish it.</span></div>
+  <img class="bug" src="assets/img/lanternfly.webp" alt="">
+  <img class="shoe" id="shoe" src="assets/img/shoe.webp" alt="">
+</section>
+
+<section class="band alt" id="mission">
+  <div class="wrap">
+    
+    <p class="say" id="say">We surveyed farmers, and they told us lanternflies are a huge problem. Our mission is to give every grower eyes on every vine, so they can stop the spread without drowning their land in spray.</p>
+    <div class="vals">
+      <div class="rv"><h3>Built in the field</h3><p>We prototype in real vineyards, with the growers who deal with this every season.</p></div>
+      <div class="rv"><h3>Spray less, not more</h3><p>Precise data means targeted treatment. That's better for margins, crops and the land.</p></div>
+      <div class="rv"><h3>Stop the spread</h3><p>Every egg mass found is hundreds of lanternflies that never hatch.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="team">
+  <div class="wrap">
+    <div class="shead">
+      <div><h2 class="rv">Four founders from Harvard MDE</h2></div>
+      <p class="lede rv">We come from Harvard's Master in Design Engineering program, and we built Spotted out in the rows with the growers who deal with lanternflies every season.</p>
+    </div>
+    <div class="team-grid">
+      <figure class="mem rv"><div class="im"><img src="assets/img/founder-ali.jpg" alt="Ali Qureshi with the Spotted device"></div><figcaption><b>Ali Qureshi</b><span>Co-founder · Harvard MDE</span></figcaption></figure>
+      <figure class="mem rv"><div class="im"><img src="assets/img/founder-zak.jpg" alt="Zak Vaneck holding the Spotted device"></div><figcaption><b>Zak Vaneck</b><span>Co-founder · Harvard MDE</span></figcaption></figure>
+      <figure class="mem rv"><div class="im"><img src="assets/img/founder-lucia.jpg" alt="Lucia Carrera holding the Spotted device"></div><figcaption><b>Lucia Carrera</b><span>Co-founder · Harvard MDE</span></figcaption></figure>
+      <figure class="mem rv"><div class="im"><img src="assets/img/founder-vicente.jpg" alt="Vicente Montedonico holding the Spotted device"></div><figcaption><b>Vicente Montedonico</b><span>Co-founder · Harvard MDE</span></figcaption></figure>
+    </div>
+    <div class="hmde">
+      <div class="media rv" style="aspect-ratio:16/9"><video class="lazy" data-src="assets/video/team-vineyard.mp4" muted loop playsinline preload="none" aria-label="The Spotted team with their ATV in a vineyard"></video></div>
+    </div>
+  </div>
+</section>
+
+<section class="band join" id="join">
+  <video class="lazy" data-src="assets/video/demo-rows.mp4" muted loop playsinline preload="none" aria-hidden="true"></video>
+  <div class="wrap">
+    <div><h2>Want Spotted in your vineyard?</h2><p class="lede" style="margin:18px 0 0">Tell us who you are and we'll be in touch.</p></div>
+    <form id="form" novalidate>
+      <fieldset class="roles" aria-label="I am a">
+        <label><input type="radio" name="role" value="Grower" checked><span>Grower</span></label>
+        <label><input type="radio" name="role" value="Researcher"><span>Researcher</span></label>
+        <label><input type="radio" name="role" value="Investor"><span>Investor</span></label>
+        <label><input type="radio" name="role" value="Press"><span>Press</span></label>
+      </fieldset>
+      <div class="field"><input id="email" type="email" required placeholder="you@vineyard.com" aria-label="Email address" autocomplete="email"><button class="btn p mag" type="submit">Request a pilot <span class="ar" aria-hidden="true">→</span></button></div>
+      <div class="ok" id="ok" role="status" aria-live="polite"></div>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div><img src="assets/img/logo.svg" alt="Spotted"><p style="color:var(--mute);font-size:15px;max-width:36ch">An AI camera that detects invasive pests before they spread. Founded at Harvard MDE.</p></div>
+    <div><h4>Product</h4><ul><li><a href="#demo">See it work</a></li><li><a href="#machine">The machine</a></li><li><a href="#brain">Software</a></li><li><a href="#roadmap">Roadmap</a></li></ul></div>
+    <div><h4>Company</h4><ul><li><a href="#mission">Mission</a></li><li><a href="#team">Team</a></li><li><a href="#join">Request a pilot</a></li></ul></div>
+    <div class="bigword" aria-hidden="true">Spotted</div>
+    <div class="fine"><span>© <span id="yr"></span> Spotted</span><a href="#top" style="text-decoration:none">Back to top ↑</a></div>
+  </div>
+</footer>
+
+<script>
+{
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+$('#yr').textContent=new Date().getFullYear();
+
+/* nav */
+const nav=$('#nav'),burger=$('#burger');
+burger.addEventListener('click',()=>{const o=nav.classList.toggle('open');burger.setAttribute('aria-expanded',o)});
+const links=$$('#menu a');
+links.forEach(a=>a.addEventListener('click',()=>{nav.classList.remove('open');burger.setAttribute('aria-expanded','false')}));
+const secObs=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)links.forEach(l=>l.classList.toggle('on',l.getAttribute('href')==='#'+e.target.id))}),{rootMargin:'-45% 0px -50% 0px'});
+links.forEach(l=>{const s=$(l.getAttribute('href'));if(s)secObs.observe(s)});
+
+/* count-up and fade-in */
+const fmt=v=>Math.round(v).toLocaleString('en-US');
+const countUp=el=>{if(el.dataset.done)return;el.dataset.done=1;const to=+el.dataset.to;if(reduce){el.textContent=fmt(to);return}const t0=performance.now();const tick=t=>{const p=Math.min((t-t0)/1400,1);el.textContent=fmt(to*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(tick)};requestAnimationFrame(tick)};
+const revObs=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');if(e.target.classList.contains('count'))countUp(e.target);revObs.unobserve(e.target)}}),{threshold:0,rootMargin:'0px 0px 80px 0px'});
+$$('.rv,.count').forEach(el=>revObs.observe(el));
+
+/* lazy videos (the two players handle their own) */
+const load=v=>{if(!v.getAttribute('src')&&v.dataset.src)v.src=v.dataset.src};
+const vidObs=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isIntersecting){load(v);v.play().catch(()=>{})}else v.pause()}),{rootMargin:'200px 0px'});
+$$('video.lazy').forEach(v=>vidObs.observe(v));
+
+/* demo player: auto-advances through the steps with a progress bar */
+const steps=$$('#steps button'),dv=$$('#stage video');let cur=0,raf=0,inView=false;
+const show=i=>{cur=i;steps.forEach((b,j)=>{b.setAttribute('aria-selected',i===j);$('.bar',b).style.width='0'});dv.forEach((v,j)=>{v.classList.toggle('on',i===j);if(i===j){load(v);v.currentTime=0;if(inView)v.play().catch(()=>{})}else v.pause()});load(dv[(i+1)%dv.length])};
+const tick=()=>{const v=dv[cur];if(v.duration)$('.bar',steps[cur]).style.width=(v.currentTime/v.duration*100)+'%';raf=requestAnimationFrame(tick)};
+dv.forEach((v,i)=>v.addEventListener('ended',()=>{if(i===cur)show((cur+1)%dv.length)}));
+steps.forEach((b,i)=>{b.addEventListener('click',()=>show(i));b.addEventListener('keydown',e=>{if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();const n=(i+(e.key==='ArrowDown'?1:dv.length-1))%dv.length;steps[n].focus();show(n)}})});
+const stageObs=new IntersectionObserver(es=>{inView=es[0].isIntersecting;if(inView){load(dv[cur]);dv[cur].play().catch(()=>{});cancelAnimationFrame(raf);raf=requestAnimationFrame(tick)}else{dv[cur].pause();cancelAnimationFrame(raf)}},{threshold:.25});
+stageObs.observe($('#stage'));
+
+/* spread tabs */
+const st=$$('#sTabs button'),sv=$$('#screen video');let sIn=false;
+const pick=i=>{st.forEach((t,j)=>t.setAttribute('aria-selected',i===j));sv.forEach((v,j)=>{v.classList.toggle('on',i===j);if(i===j){load(v);v.currentTime=0;if(sIn)v.play().catch(()=>{})}else v.pause()})};
+st.forEach((t,i)=>{t.addEventListener('click',()=>pick(i));t.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){const n=(i+1)%st.length;st[n].focus();pick(n)}})});
+const screenObs=new IntersectionObserver(es=>{sIn=es[0].isIntersecting;const v=sv.find(x=>x.classList.contains('on'));if(sIn){load(v);v.play().catch(()=>{})}else v.pause()},{rootMargin:'200px 0px'});
+screenObs.observe($('#screen'));
+
+/* scroll-linked: shoe stomp, mission words */
+const sq=$('#squish'),shoe=$('#shoe'),say=$('#say');
+say.innerHTML=say.textContent.split(' ').map(w=>`<span class="w">${w}</span>`).join(' ');
+const words=$$('.w',say);let ticking=false;
+const frame=()=>{ticking=false;const vh=innerHeight;
+  const r=sq.getBoundingClientRect();if(r.bottom>0&&r.top<vh){const p=Math.min(Math.max((vh-r.top)/(vh+r.height*.2),0),1);const s=Math.min(p/.75,1);shoe.style.setProperty('--sy',(-110+s*s*112)+'%');sq.classList.toggle('hit',s>=1)}
+  const m=say.getBoundingClientRect();if(m.bottom>0&&m.top<vh){const p=Math.min(Math.max((vh*.85-m.top)/(m.height+vh*.3),0),1);const n=Math.round(p*words.length);words.forEach((w,i)=>w.classList.toggle('on',i<n))}};
+if(reduce){words.forEach(w=>w.classList.add('on'));shoe.style.setProperty('--sy','2%');sq.classList.add('hit')}
+else{addEventListener('scroll',()=>{if(!ticking){ticking=true;requestAnimationFrame(frame)}},{passive:true});frame()}
+
+/* pilot form */
+$('#form').addEventListener('submit',e=>{e.preventDefault();const em=$('#email'),ok=$('#ok'),v=em.value.trim();
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)){ok.style.color='var(--r)';ok.textContent='Please enter a valid email address.';em.focus();return}
+  const role=$('input[name=role]:checked').value;
+  try{const l=JSON.parse(localStorage.getItem('spotted-pilot')||'[]');l.push({email:v,role,at:new Date().toString()});localStorage.setItem('spotted-pilot',JSON.stringify(l))}catch(_){}
+  ok.style.color='var(--ink)';ok.textContent=`Thanks. We've noted ${v} as a ${role.toLowerCase()} and will be in touch.`;em.value=''});
+}
+
+/* ===== polish ===== */
+(()=>{
+const $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const fine=matchMedia('(hover:hover) and (pointer:fine)').matches;
+const split=(el)=>{const words=el.textContent.trim().split(/\s+/);el.setAttribute('aria-label',el.textContent.trim());el.innerHTML=words.map((w,i)=>`<span class="wm" aria-hidden="true"><span style="--i:${i}">${w}</span></span>`).join(' ')};
+$$('h2.rv,.hero h1').forEach(split);
+/* stagger siblings */
+const groups=new Map();$$('.rv').forEach(el=>{const p=el.parentElement;const n=groups.get(p)||0;groups.set(p,n+1);el.style.setProperty('--d',Math.min(n,5)*90+'ms')});
+/* hero entrance */
+const hero=document.querySelector('.hero');requestAnimationFrame(()=>requestAnimationFrame(()=>hero.classList.add('go')));
+/* scroll: progress + hero parallax */
+const prog=document.getElementById('prog'),hv=hero.querySelector('video'),hw=hero.querySelector('.wrap');let tk=false;
+const onScroll=()=>{tk=false;const max=document.documentElement.scrollHeight-innerHeight;prog.style.transform=`scaleX(${max>0?scrollY/max:0})`;
+  if(!reduce){const h=hero.offsetHeight,y=Math.min(scrollY,h),p=y/h;hv.style.transform=`translateY(${y*.3}px) scale(${1+p*.08})`;hw.style.transform=`translateY(${y*.12}px)`;hw.style.opacity=1-p*1.1}};
+addEventListener('scroll',()=>{if(!tk){tk=true;requestAnimationFrame(onScroll)}},{passive:true});onScroll();
+if(reduce||!fine)return;
+/* cursor spotlight on surfaces */
+$$('.card,.mtx,.q,.yr,.grid4>div').forEach(el=>{el.classList.add('spot');el.addEventListener('pointermove',e=>{const r=el.getBoundingClientRect();el.style.setProperty('--mx',e.clientX-r.left+'px');el.style.setProperty('--my',e.clientY-r.top+'px')})});
+/* magnetic buttons */
+$$('.mag').forEach(b=>{b.addEventListener('pointermove',e=>{const r=b.getBoundingClientRect();b.style.transform=`translate(${(e.clientX-r.left-r.width/2)*.18}px,${(e.clientY-r.top-r.height/2)*.3}px)`});b.addEventListener('pointerleave',()=>{b.style.transform=''})});
+/* team tilt */
+$$('.mem').forEach(m=>{const im=m.querySelector('.im');m.addEventListener('pointermove',e=>{const r=im.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;im.style.transform=`perspective(900px) rotateY(${x*8}deg) rotateX(${-y*8}deg) translateY(-4px)`});m.addEventListener('pointerleave',()=>{im.style.transform=''})});
+})();
+
+(()=>{const nav=document.getElementById('nav'),hero=document.querySelector('.hero');
+const f=()=>nav.classList.toggle('solid',scrollY>hero.offsetHeight-80);f();addEventListener('scroll',f,{passive:true});addEventListener('resize',f)})();
+</script>
+</body>
+</html>
