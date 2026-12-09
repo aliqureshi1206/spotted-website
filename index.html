@@ -247,16 +247,6 @@ footer .fine{grid-column:1/-1;display:flex;justify-content:space-between;flex-wr
 @media(max-width:700px){footer .wrap{grid-template-columns:1fr 1fr}footer .wrap>div:first-child{grid-column:1/-1}}
 
 
-/* ember glow: dark-to-red-to-orange horizon, like the deck */
-.glow{position:relative;isolation:isolate;overflow:hidden}
-.glow::after{content:"";position:absolute;left:0;right:0;bottom:0;height:min(62%,560px);z-index:-1;pointer-events:none;
-  background:linear-gradient(180deg,rgba(10,4,8,0) 0%,rgba(26,2,9,.7) 28%,#2a010a 46%,#4a000c 64%,#6e040a 80%,#8c1a06 92%,#a33c07 100%);
-  transform-origin:50% 100%;animation:ember 9s ease-in-out infinite alternate}
-.glow::before{content:"";position:absolute;inset:auto 0 0 0;height:min(62%,560px);z-index:-1;pointer-events:none;opacity:.18;mix-blend-mode:overlay;
-  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
-.glow.soft::after{height:min(46%,420px);opacity:.75}
-@keyframes ember{from{transform:scaleY(.9);opacity:.85}to{transform:scaleY(1.04);opacity:1}}
-
 /* ===== polish: motion and interaction ===== */
 :root{--ease:cubic-bezier(.2,.7,.1,1)}
 ::selection{background:var(--y);color:#111}
@@ -345,7 +335,7 @@ h2.rv{opacity:1;transform:none}
 .field input:focus{box-shadow:0 0 0 4px rgba(242,190,40,.14);border-color:var(--y)}
 
 /* footer wordmark */
-.bigword{grid-column:1/-1;font-size:min(19.5vw,262px);font-weight:500;letter-spacing:-.01em;line-height:.8;color:transparent;-webkit-text-stroke:1px rgba(255,255,255,.14);margin:48px 0 -.06em;user-select:none;white-space:nowrap;overflow:hidden;transition:color .8s}
+.bigword{grid-column:1/-1;font-size:min(19.5vw,262px);font-weight:500;letter-spacing:-.01em;line-height:.8;color:transparent;-webkit-text-stroke:1px var(--line2);margin:48px 0 -.06em;user-select:none;white-space:nowrap;overflow:hidden;transition:color .8s}
 .bigword:hover{color:#141416}
 footer li a{position:relative;transition:color .25s,transform .35s var(--ease)}
 footer li a:hover{transform:translateX(4px)}
@@ -417,7 +407,7 @@ footer li a:hover{transform:translateX(4px)}
   </div>
 </section>
 
-<section class="band alt glow soft" id="pest">
+<section class="band alt" id="pest">
   <div class="wrap">
     <div class="split">
       <div>
@@ -516,7 +506,7 @@ footer li a:hover{transform:translateX(4px)}
   </div>
 </section>
 
-<section class="band road glow soft" id="roadmap">
+<section class="band road" id="roadmap">
   <div class="wrap">
     <div class="shead">
       <div><h2 class="rv">What we're also building</h2></div>
@@ -536,7 +526,7 @@ footer li a:hover{transform:translateX(4px)}
   <img class="shoe" id="shoe" src="assets/img/shoe.webp" alt="">
 </section>
 
-<section class="band alt glow" id="mission">
+<section class="band alt" id="mission">
   <div class="wrap">
     
     <p class="say" id="say">We surveyed farmers, and they told us lanternflies are a huge problem. Our mission is to give every grower eyes on every vine, so they can stop the spread without drowning their land in spray.</p>
@@ -584,7 +574,7 @@ footer li a:hover{transform:translateX(4px)}
 </section>
 </main>
 
-<footer class="glow">
+<footer>
   <div class="wrap">
     <div><img src="assets/img/logo.svg" alt="Spotted"><p style="color:var(--mute);font-size:15px;max-width:36ch">An AI camera that detects invasive pests before they spread. Founded at Harvard MDE.</p></div>
     <div><h4>Product</h4><ul><li><a href="#demo">See it work</a></li><li><a href="#machine">The machine</a></li><li><a href="#brain">Software</a></li><li><a href="#roadmap">Roadmap</a></li></ul></div>
